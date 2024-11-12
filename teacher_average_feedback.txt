@@ -1,0 +1,32 @@
+Student Name: kkk
+Teacher: Dr. Milind Penurkar
+Average Rating: 3
+---------------------------------------
+Teacher: Dr. Mayuri Digalwar
+Average Rating: 4
+---------------------------------------
+Teacher: Dr. Richa Makhijani
+Average Rating: 2
+---------------------------------------
+Teacher: Dr. Pradeep Shende
+Average Rating: 3
+---------------------------------------
+Teacher: Dr. Devyani Gupta
+Average Rating: 2
+---------------------------------------
+Student Name: BT23cse002
+Teacher: Dr. Milind Penurkar
+Average Rating: 3.66667
+---------------------------------------
+Teacher: Dr. Mayuri Digalwar
+Average Rating: 3.33333
+---------------------------------------
+Teacher: Dr. Richa Makhijani
+Average Rating: 1.33333
+---------------------------------------
+Teacher: Dr. Pradeep Shende
+Average Rating: 5
+---------------------------------------
+Teacher: Dr. Devyani Gupta
+Average Rating: 4
+---------------------------------------
