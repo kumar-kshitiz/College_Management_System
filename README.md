@@ -1,4 +1,4 @@
-----------------------------------------------------------COLLEGE MANAGEMENT SYSTEM--------------------------------------------------------------------
+----------------------------------------------------------COLLEGE MANAGEMENT SYSTEM-------------------------------------------------------------
 
 Overview:
 A C++ project designed to streamline college management processes using object oriented programming. It includes features for managing student information, faculty, and clubs while promoting user-friendly operations and modular design.
