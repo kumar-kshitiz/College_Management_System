@@ -1,5 +1,5 @@
-DOTSLASH,kshitiz,93
-CRISPR,kshitiz,93
+DOTSLASH,kshitiz,56
+CRISPR,kshitiz,56
 GDSC,satyam,82
 DOTSLASH,pranay,74
 DOTSLASH,pranay jain,102
