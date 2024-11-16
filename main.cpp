@@ -3,12 +3,15 @@
 #include<fstream>
 #include<iomanip>
 #include "header.h"
-#define FLBSTUD "student.txt"
-#define FLBGRAD "grade.txt"
+#define stdent_file "student.txt"
+#define grade_file "grade.txt"
+#define RULE(x) cout<<'\n'; for(int _=0;_<80;_++) cout<<x; cout<<'\n'
+#define CLS() system("cls")	
 using namespace std;
+
 fstream fil;
-
-
+int w;
+char ch;
 class Student
 {
 	char studentName[30];
@@ -49,7 +52,6 @@ public:
 	cout << "Father's Name : " << fatherName << endl;
 	cout << "Mother's Name : " << motherName << endl;
 	cout << "Address       : " << address << endl;
-	
 	
 }
 
@@ -92,12 +94,12 @@ void Student::getDetails()
 
 	cout << "Enter ABC ID                : ";
 	do {
-		ABCid = scan();
+		cin>>ABCid;
 	} while (ABCid == 0);
 
 	cout << "Enter Phone No.             : ";
 	do {
-		phoneNo = scan();
+		cin>>phoneNo;
 	} while (phoneNo == 0);
 	cout << "Enter Father's Name         : ";
 	do {
@@ -114,8 +116,8 @@ void Student::getDetails()
 		gets(address);
 	} while (strlen(address) == 0);
 
-	
 }
+
 
 void insertStudent()			//Insert Student Record in File
 {
@@ -125,11 +127,11 @@ void insertStudent()			//Insert Student Record in File
 	int v = 0;
 	cout << "Enter Details for new Student :\n";
 	obj.getDetails();
-	fstream fl1(FLBSTUD, ios::in | ios::binary);
+	fstream fl1(stdent_file, ios::in );
 	ofstream fl2;
 	if (!fl1)			//If file does not exist, create new file
 	{
-		fl2.open(FLBSTUD, ios::out | ios::binary);
+		fl2.open(stdent_file, ios::out );
 		fl2.write((char*)& obj, sizeof(obj));
 		fl2.close();
 		cout << "Record successfully inserted !\n";
@@ -170,7 +172,7 @@ void insertStudent()			//Insert Student Record in File
 			return;
 		}
 	}
-	fl2.open(FLBSTUD, ios::out | ios::app | ios::binary);
+	fl2.open(stdent_file, ios::out | ios::app | ios::binary);
 	fl2.seekp(0, ios::end);
 	fl2.write((char*)& obj, sizeof(obj));
 	fl2.close();
@@ -179,16 +181,16 @@ void insertStudent()			//Insert Student Record in File
 
 
 
-int dispStudentRecord()		//Display all Student Records
+void dispStudentRecord()		//Display all Student Records
 {
 	CLS();
 	Student obj;
 	int v = 0;
-	fstream fl(FLBSTUD, ios::in | ios::binary);
+	fstream fl(stdent_file, ios::in | ios::binary);
 	if (!fl)
 	{					//If file does not exist
 		cout << "Empty Records !\n";
-		return 0;
+		return ;
 	}
 	while (!fl.eof())
 	{
@@ -197,17 +199,16 @@ int dispStudentRecord()		//Display all Student Records
 			break;
 		v = 1;
 		obj.printDetails();
-		RULE('-');
+		cout<<"--------------------------------\n";
 	}
 	fl.close();
 	if (!v)
 		cout << "Empty Records !\n";
-	return v;
+	return ;
 }
 
 
-
-int searchByRollNo(int i)
+int searchByRollNo()
 {
 	CLS();
 	int r;
@@ -215,10 +216,9 @@ int searchByRollNo(int i)
 	Student obj;
 	cout << "Enter Roll No. to search for : ";
 	cin >> r;
-	fstream fl(FLBSTUD, ios::in | ios::binary);
+	fstream fl(stdent_file, ios::in | ios::binary);
 	if (!fl) {					//No file exists
 		cout << "No Records Found !\n";
-		return 0;
 	}
 	while (!fl.eof())
 	{
@@ -240,10 +240,8 @@ int searchByRollNo(int i)
 	if (!found)
 		cout << "No Records Found !\n";
 	fl.close();
-	return found;
+    return found;
 }
-
-
 
 void delStudentRecord()
 {
@@ -254,7 +252,7 @@ void delStudentRecord()
 	int r;
 	char ch;
 	cin >> r;
-	fstream fl(FLBSTUD, ios::in | ios::binary);
+	fstream fl(stdent_file, ios::in | ios::binary);
 	fstream fo("temp.dat", ios::out | ios::binary);
 	while (!fl.eof())
 	{
@@ -288,14 +286,13 @@ void delStudentRecord()
 	}
 	fl.close();
 	fo.close();
-	remove(FLBSTUD);
-	rename("temp.dat", FLBSTUD);
+	remove(stdent_file);
+	rename("temp.dat", stdent_file);
 	if (f)
 		cout << "Record Successfully Deleted !\n";
 	else
 		cout << "No Such Record Exists !\n";
 }
-
 
 
 class Grade
@@ -347,14 +344,10 @@ void Grade::getDetails(void)
 	cin >> rollNo;
 	cout << "Enter Full Name: ";
 	cin >> name;
-	cout << "Enter Sesional 1 Marks (15) : ";
-	cin>>s1;
-	cout << "Enter Sesional 2 Marks (15) : ";
-	cin>>s2;
-	cout << "Enter End Semester Marks (70) : ";
-	cin>>es;
-	total = s1 + s2 + es;
-	perc = (float)total /100 * 100;
+	cout << "Enter Total Marks (500) : ";
+	cin>>total;
+	 
+	perc = (float)total /500 * 100;
 }
 
 void Grade::putDetails(void)
@@ -374,18 +367,18 @@ void insertGrade()			//Insert Grade  in File
 	char ch;
 	int v = 0;
 	obj.getDetails();
-	fstream gl1(FLBGRAD, ios::in | ios::binary);
+	fstream gl1(grade_file, ios::in | ios::binary);
 	ofstream gl2;
 	if (!gl1)
 	{
-		gl2.open(FLBGRAD, ios::out | ios::binary);
+		gl2.open(grade_file, ios::out | ios::binary);
 		gl2.write((char*)& obj, sizeof(obj));
 		gl2.close();
 		cout << "Grade successfully inserted !\n";
 		return;
 	}
 
-	gl2.open(FLBGRAD, ios::out | ios::app | ios::binary);
+	gl2.open(grade_file, ios::out | ios::app | ios::binary);
 	gl2.seekp(0, ios::end);
 	gl2.write((char*)& obj, sizeof(obj));
 	gl2.close();
@@ -393,17 +386,16 @@ void insertGrade()			//Insert Grade  in File
 }
 
 
-
-int dispGrade()		//Display all Student Records
+void dispGrade()		//Display all Student Records
 {
-	system("CLS");
+	// system("CLS");
 	Grade obj;
 	int v = 0;
-	fstream fl(FLBGRAD, ios::in | ios::binary);
+	fstream fl(grade_file, ios::in | ios::binary);
 	if (!fl)
 	{					//If file does not exist
 		cout << "Empty Records !\n";
-		return 0;
+		return ;
 	}
 	while (!fl.eof())
 	{
@@ -412,15 +404,15 @@ int dispGrade()		//Display all Student Records
 			break;
 		v = 1;
 		obj.putDetails();
-		RULE('-');
+		// RULE('-');
 	}
 	fl.close();
 	if (!v)
 		cout << "Empty Records !\n";
-	return v;
+	return ;
 }
 
-int searchGradeByRollNo(int i)
+int searchGradeByRollNo()
 {
 	system("CLS");
 	int r;
@@ -428,7 +420,7 @@ int searchGradeByRollNo(int i)
 	Grade obj;
 	cout << "Enter Roll No. to search for : ";
 	cin >> r;
-	fstream fl(FLBGRAD, ios::in | ios::binary);
+	fstream fl(grade_file, ios::in | ios::binary);
 	if (!fl) {					//No file exists
 		cout << "No Records Found !\n";
 		return 0;
@@ -500,6 +492,7 @@ public:
     }
 
     void addMember(string name, int rollNumber) {
+        system("CLS");
         ClubMember member(clubName, name, rollNumber);
         members.push_back(member);
         saveMemberToFile(member);
@@ -507,6 +500,7 @@ public:
     }
 
     void addEvent(string eventName, string date, string description) {
+        system("CLS");
         ClubEvent event(eventName, date, description);
         events.push_back(event);
         saveEventToFile(event);
@@ -514,6 +508,7 @@ public:
     }
 
     void displayClubs(const vector<Club> &clubs) const {
+        system("CLS");
         cout << "Available Clubs:\n";
         for (size_t i = 0; i < clubs.size(); ++i) {
             cout << i + 1 << ". " << clubs[i].clubName << endl;
@@ -521,6 +516,7 @@ public:
     }
 
     void displayMembers() const {
+        system("CLS");
         cout << "\n--- Members of " << clubName << " ---\n";
         for (const auto &member : members) {
             member.printDetails();
@@ -528,6 +524,7 @@ public:
     }
 
     void displayEvents() const {
+        system("CLS");
         cout << "\n--- Events of " << clubName << " ---\n";
         for (const auto &event : events) {
             cout << "Event: " << event.eventName << ", Date: " << event.date << "\nDescription: " << event.description << "\n";
@@ -535,6 +532,7 @@ public:
     }
 
     bool searchMemberByRollNo(int rollNumber) const {
+        system("CLS");
         ifstream inFile("members.txt", ios::binary);
         if (!inFile) {
             cout << "No Records Found!\n";
@@ -633,7 +631,7 @@ void saveClubsToFile(const vector<Club> &clubs) {
 }
 
 void clubSection(){
-	vector<Club> clubs;
+    vector<Club> clubs;
     loadClubsFromFile(clubs);
 
     int choice;
@@ -727,8 +725,10 @@ void clubSection(){
 
 }
 ///////////////////////////////registraion starts//////////////////////////////////////
+// class to enter registration data
 class registration {
-    static int paskey;
+    protected:
+    static int paskey;                
     int sem, rollnum, no_ofsub;
     string btid, branch;
     map<string, int> st_login;
@@ -745,14 +745,15 @@ public:
     }
 
     void login() {
-        cout << "Enter bt id: ";
+        cout << "Enter ID: ";
         cin >> btid;
         cout << "Enter your password: ";
         cin >> paskey;
-        cout<<"welcome, you are successfully loggedin\n";
-        cout<<"enter your branch: ";
-        cin>>branch;
+        
         if (st_login.find(btid) != st_login.end() && st_login[btid] == paskey) {
+            cout<<"welcome, you are successfully loggedin\n";
+            cout<<"enter your branch: ";
+            cin>>branch;
             cout << "Enter your semester: ";
             cin >> sem;
             int p;
@@ -792,7 +793,8 @@ public:
     vector<string> subjects;
     if (branch == "cse") {
         switch (sem) {
-            case 1: cout << "You can't have backlog in first semester\n"; break;
+            case 1: cout << "You can't have backlog in first semester\n"; 
+            return;
             case 2: subjects = {"csl101", "csl102", "csl103", "csl104", "csl105", "csl106"}; 
             break;
             case 3: subjects = {"csl201", "csl202", "csl203", "csl204", "csl205", "csl206"}; 
@@ -900,7 +902,7 @@ public:
     }
 
     ofstream outfile(branch + to_string(sem) +"_backlog_students.txt", ios::app);
-    outfile << "BTID: " << btid << ", Semester: " << sem << ", Backlog Subjects: ";
+    outfile <<btid <<"   "<< sem <<"          ";
     for (int i = 0; i < numr; ++i) {
         int sub_index;
         cout << "Enter subject index: ";
@@ -914,7 +916,7 @@ public:
     }
         time_t now = time(0);
         char* dt = ctime(&now);
-        outfile << ", Registration Time: " << dt;
+        outfile << "      " << dt;
     outfile.close();
     cout << "Backlog subjects saved successfully.\n";
 }
@@ -926,7 +928,7 @@ public:
         return;
     }
 
-    outfile << "BTID: " << btid << ", Semester: " << sem << ", Subjects: ";
+    outfile <<btid <<"   "<< sem <<"          ";
     cout << "Select your 6 subjects by their code\n";
 
     vector<string> subjects;
@@ -1057,15 +1059,17 @@ public:
         }
     }
 
+    cout << "Data saved successfully to " << branch << "_students.txt\n";
     time_t now = time(0);
     char* dt = ctime(&now);
-    outfile << ", Registration Time: " << dt;
+    outfile << "      " << dt;
     outfile.close();
-    cout << "Data saved successfully to " << branch << "_students.txt\n";
+    
 }  
 };
 
 int registration::paskey;
+ 
 void new_sem_registeration(){
 
 	registration reg;
@@ -1074,8 +1078,6 @@ void new_sem_registeration(){
 }
 
 /////////////////////// registration ends //////////////////////////////////////////////
-
-
 
 //////------------------feedback starts----------------//////////////////////////
 
@@ -1161,12 +1163,15 @@ class FeePayment {
 private:
     float amountPaid;
     string paymentDate;
-    string semester;
+    int semester;
 
 public:
     // Constructor to initialize payment details
-    FeePayment(float amountPaid, string paymentDate, string semester)
-        : amountPaid(amountPaid), paymentDate(paymentDate), semester(semester) {}
+    FeePayment(float amountPaid, string paymentDate, int semester) {
+        this->amountPaid = amountPaid;
+        this->paymentDate = paymentDate;
+        this->semester = semester;
+    }
 
     // Method to save payment details to a file
     void savePayment(const Student &student) const {
@@ -1191,10 +1196,13 @@ void studentFeedback(){
 	string btID, name;
     int choice;
 
-    cout << "Enter your BT ID: ";
+   // cout << "Enter your BT ID: ";
     getline(cin, btID);
+    cout<<"\n";
     cout << "Enter your name: ";
     getline(cin, name);
+    cout<<"\n";
+
 
     // Create a Student object
     Student student(btID, name);
@@ -1205,25 +1213,42 @@ void studentFeedback(){
 }
 
 void feePayment(){
-	string btID, name;
+    string btID, name;
     int choice;
 
-    cout << "Enter your BT ID: ";
+    cout << "Enter your BT ID: "<<endl;
     getline(cin, btID);
-    cout << "Enter your name: ";
+    cout << "Enter your name: "<<endl;
     getline(cin, name);
 
     // Create a Student object
     Student student(btID, name);
 
-	 // Fee Payment Option
-        string semester, paymentDate;
+   
+        string paymentDate;
         float amountPaid;
+        int semester;
 
         cout << "Enter semester (e.g. 1-8): ";
-        getline(cin, semester);
-        cout << "Enter amount paid: ";
-        cin >> amountPaid;
+        cin>>semester;
+        if( semester%2 == 0)
+        {
+            do{
+            cout << "Amount for payment(123850 .INR): ";
+            cin >> amountPaid;
+            if(amountPaid != 123850)
+             cout<<"Your payment is not acceptable!\n";
+            }while(amountPaid != 123850);
+        }else{
+            do{
+                cout << "Amount for payment(123150 .INR): ";
+                cin >> amountPaid;
+                if(amountPaid != 123150)
+                    cout<<"Your payment is not acceptable!\n";
+            }while(amountPaid != 123150);
+
+        }
+
         cin.ignore(); // To ignore newline character after amount input
         cout << "Enter payment date (DD-MM-YYYY): ";
         getline(cin, paymentDate);
@@ -1233,105 +1258,331 @@ void feePayment(){
         feePayment.savePayment(student);
 }
 
- 
+//////////////////////// attenndance starts ///////////////////////////////////
+class AttendanceTracker {
+private:
+    map<string, vector<string>> students;            // Map for year-branch to roll numbers
+    map<string, map<string, pair<int, int>>> stats;  // Map for attendance stats: {roll_no -> {present_count, total_count}}
 
-int main()
-{
-	int a = 1, w;
-	ifstream file1;
-	ofstream file2;
-	Grade g1;
-	char ch5;
-	char ch;
-	char ch1;
-	int ch2;
-	//	load();
+    void loadStudents(const string &filename) {
+        ifstream file(filename);
+        if (!file) {
+            cerr << "Error: Unable to open file " << filename << endl;
+            return;
+        }
 
-	do {
-		CLS();
-		RULE("*");
-		cout << "\t\t\tCOLLEGE MANAGEMENT SYSTEM";
-		RULE("*");
-		cout << "\t1. STUDENT INFORMATION SECTION\n";
-		cout << "\t0. Exit.\n\n";
-		cout << "Enter your choice : ";
-		fflush(stdin);
-		cin >> ch5;
-		if (ch5 == '1')
-		{
-			fflush(stdin);
-			//			load();
-			do {
-			studentMenu:
-				CLS();
-				RULE("*");
-				cout << "\t\t\tSTUDENT INFORMATION SECTION";
-				RULE("*");
-				cout << "\t1. Admission Details.\n";
-				cout << "\t2. Grading System.\n";
-				cout << "\t3. Registration for new semester.\n";
-				cout << "\t4. Club Section.\n";
-				cout << "\t5. Feedback.\n";
-				cout << "\t6. Academic Fee payment.\n";
-				cout << "\t0. Exit.\n\n";
-				cout << "Enter your choice : ";
-				fflush(stdin);
-				cin >> ch1;
-				if (ch1 == '1')
-				{
-					// admission_details();
-					fflush(stdin);
-					//			load();
-					do
-					{
-						CLS();
-						RULE("*");
-						cout << "\t\t\tSTUDENT INFORMATION SECTION";
-						RULE("*");
-						cout << "\t\t\t     ADMISSION DETAILS";
-						RULE('-');
+        string roll_no;
+        while (file >> roll_no) {
+            string year = roll_no.substr(2, 2);        // Extract admission year
+            string branch = roll_no.substr(4, 3);     // Extract branch
+            string key = year + "-" + branch;          // Combine year and branch as key
+            students[key].push_back(roll_no);
+            stats[key][roll_no] = {0, 0}; // {present_count, total_count}
+        }
+        file.close();
+    }
 
-						cout << "\t1.  Register Student\n";
-						cout << "\t2.  Display all Records.\n";
-						cout << "\t3.  Search for a Record\n";
-						cout << "\t4.  Delete a Record.\n";
-						cout << "\t0.  Exit.\n";
-						cout << "\nEnter your choice : ";
+    void loadAttendanceData() {
+        ifstream file("attendance_data.txt");
+        if (!file) {
+            cout << "No previous attendance data found. Starting fresh.\n";
+            return;
+        }
 
-						cin >> ch2;
-						switch (ch2)
-						{
-						case 1:
-							insertStudent();
-							break;
-						case 2:
-							dispStudentRecord();
-							break;
-						case 3:
-							searchByRollNo(2);
-							break;
-						case 4:
-							delStudentRecord();
-							break;
-						}
+        string line;
+        while (getline(file, line)) {
+            stringstream ss(line);
+            string year, branch, roll_no, status;
+            int present_count, total_count;
 
-						fflush(stdin);
-						if (ch2)
-							cin >> ch;
-						else
-							load();
-					} while (ch2 != 0);
-				}
+            ss >> year >> branch >> roll_no >> present_count >> total_count;
 
-				if (ch1 == '2')
-				{
-					fflush(stdin);
+            string key = year + "-" + branch;
+            stats[key][roll_no] = {present_count, total_count};
+        }
+
+        file.close();
+    }
+
+    void saveAttendanceData() const {
+        ofstream file("attendance_data.txt");
+        if (!file) {
+            cerr << "Error: Unable to open attendance data file.\n";
+            return;
+        }
+
+        for (const auto &year_branch : stats) {
+            for (const auto &student : year_branch.second) {
+                const string &roll_no = student.first;
+                int present_count = student.second.first;
+                int total_count = student.second.second;
+                file << year_branch.first.substr(0, 2) << " "  // Extract year
+                     << year_branch.first.substr(3) << " "    // Extract branch
+                     << roll_no << " "
+                     << present_count << " "
+                     << total_count << "\n";
+            }
+        }
+
+        file.close();
+    }
+
+    void saveAttendanceReport() const {
+        ofstream report("attendance_report.txt");
+        if (!report) {
+            cerr << "Error: Unable to create attendance report file." << endl;
+            return;
+        }
+
+        report << "Roll No\t\tAttendance Percentage\n";
+        report << "---------------------------------\n";
+
+        for (const auto &year_branch : stats) {
+            for (const auto &student : year_branch.second) {
+                const string &roll_no = student.first;
+                int present_count = student.second.first;
+                int total_count = student.second.second;
+
+                double percentage = total_count > 0 ? (present_count * 100.0 / total_count) : 0.0;
+                report << roll_no << "\t\t" << percentage << "%\n";
+            }
+        }
+
+        report.close();
+        cout << "Attendance report saved to 'attendance_report.txt'.\n";
+    }
+
+public:
+    AttendanceTracker(const string &filename) {
+        loadStudents(filename);
+        loadAttendanceData();
+    }
+
+    void recordAttendance() {
+        string year, branch;
+        cout << "Enter admission year (e.g., 21, 22, 23): ";
+        cin >> year;
+        cout << "Enter branch (e.g., CSE, CSD, CSH): ";
+        cin >> branch;
+
+        // Convert branch to uppercase to match key format
+        transform(branch.begin(), branch.end(), branch.begin(), ::toupper);
+
+        // Construct key
+        string key = year + "-" + branch;
+        auto it = students.find(key);
+        if (it == students.end() || it->second.empty()) {
+            cout << "No students found for year " << year << " and branch " << branch << ".\n";
+            return;
+        }
+
+        cout << "Recording attendance for year " << year << " and branch " << branch << ":\n";
+        for (const auto &roll_no : it->second) {
+            string status;
+            cout << roll_no << " (P for Present / A for Absent): ";
+            cin >> status;
+
+            // Increment total count for the student
+            stats[key][roll_no].second++;
+
+            // Validate input: Only 'P' or 'A' is accepted
+            if (status == "P" || status == "p") {
+                stats[key][roll_no].first++; // Increment present count
+            } else if (status != "A" && status != "a") {
+                cout << "Invalid input. Defaulting to Absent.\n";
+            }
+        }
+        cout << "Attendance recorded successfully.\n";
+
+        // Save updated attendance data
+        saveAttendanceData();
+
+        // Save attendance report after recording
+        saveAttendanceReport();
+    }
+
+    void showAttendance() const {
+        string year, branch;
+        cout << "Enter admission year (e.g., 21, 22, 23): ";
+        cin >> year;
+        cout << "Enter branch (e.g., CSE, CSD, CSH): ";
+        cin >> branch;
+
+        // Convert branch to uppercase to match key format
+        transform(branch.begin(), branch.end(), branch.begin(), ::toupper);
+
+        string key = year + "-" + branch;
+        auto it = stats.find(key);
+        if (it != stats.end()) {
+            cout << "\nAttendance for year " << year << " and branch " << branch << ":\n";
+            cout << "Roll No\t\tAttendance Percentage\n";
+            cout << "---------------------------------\n";
+            for (const auto &student : it->second) {
+                const string &roll_no = student.first;
+                int present_count = student.second.first;
+                int total_count = student.second.second;
+
+                double percentage = total_count > 0 ? (present_count * 100.0 / total_count) : 0.0;
+                cout << roll_no << "\t\t" << percentage << "%\n";
+            }
+        } else {
+            cout << "No attendance recorded for year " << year << " and branch " << branch << ".\n";
+        }
+    }
+};
+/////////////////////////////// attendance trecking /////////////////////////////////
+
+void attendanceTrecking(){
+    AttendanceTracker tracker("login_data.txt");
+    int choice;
+    CLS();
+    do {
+        cout << "\n--- Attendance Management System ---\n";
+        cout << "1. Record Attendance\n";
+        cout << "2. Show Attendance\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                tracker.recordAttendance();
+                break;
+            case 2:
+                tracker.showAttendance();
+                break;
+            case 3:
+                cout << "Press any key to exit.\n";
+                break;
+            default:
+                cout << "Invalid choice. Please try again.\n";
+        }
+    } while (choice != 3);
+
+}
+
+class admin : public registration{
+    public:
+    // Method to load login data from file
+    void load_login_data(char check) {
+        string id;
+        int pass;
+        if(check == '1'){
+            ifstream infile("admin.txt");
+            while (infile >> id >> pass) {
+            st_login[id] = pass; // Load each ID-password pair into the map
+            }
+        infile.close();
+        }
+        
+        else if(check == '2'){
+            ifstream infile("login_fac.txt");
+            while (infile >> id >> pass) {
+            st_login[id] = pass; // Load each ID-password pair into the map
+            }
+        infile.close();
+        }
+
+        else if(check == '3'){
+            ifstream infile("login_data.txt");
+            while (infile >> id >> pass) {
+            st_login[id] = pass; // Load each ID-password pair into the map
+            }
+        infile.close();
+        }
+    }
+
+    // Method to handle user login
+    bool login(char check2) {
+        int w;
+        cout << "Enter your ID: ";
+        cin >> btid;
+        cout << "Enter your password: ";
+        cin >> paskey;
+        
+        // Check if BT id and password match
+        if (st_login.find(btid) != st_login.end() && st_login[btid] == paskey) {
+            cout << "Welcome, you are successfully logged in.\n";
+            CLS();
+            if(check2 == '1')
+            displayAdminMenu();  // Call admin menu on successful login
+            else if(check2 == '2')
+            displayFacultyMenu();
+            else if(check2 == '3')
+            displayStudentMenu();
+
+
+            return true;
+        } else {
+            cout << "Invalid ID or password, please try again.\n";
+            char p;
+            cout << "To go back press 1, otherwise press any other key: ";
+            cin >> p;
+            if (p == '1') {
+                return false;  // Return to main menu
+            } else {
+                login(check2);  // Try logging in again
+            }
+        }
+        return false;
+    }
+
+    // Admin menu to perform tasks after login
+    void displayAdminMenu() {
+        int ch2;
+        do {
+            cout << "\n\t\t\tSTUDENT INFORMATION SECTION\n";
+            cout << "\t\t\t     ADMISSION DETAILS\n";
+            cout << "\t1. Register Student\n";
+            cout << "\t2. Display all Records\n";
+            cout << "\t3. Search for a Record\n";
+            cout << "\t4. Delete a Record\n";
+            cout << "\t0. Exit to Main Menu\n";
+            cout << "Enter your choice: ";
+            cin >> ch2;
+
+            if(ch2==1)
+            {
+                insertStudent();
+            }
+            else if (ch2 == 2)
+            {
+                cout<<"displain\n";
+                 dispStudentRecord();
+            }
+            else if (ch2 == 3)
+            {
+                // cout<<"searching\n";
+                searchByRollNo();
+            }
+            else if (ch2 == 4)
+            {
+                // cout<<"deletng\n";
+                delStudentRecord();
+            }
+            else if (ch2 ==0)
+            {
+                cout<<"exitting\n";
+                return;
+            }
+            else 
+            {
+                cout<<"enter a valid choice\n";
+            }
+
+            
+        } while (ch2 != 0);
+    }
+
+    void displayFacultyMenu(){
+        
+        fflush(stdin);
 					load();
 					do
 					{
 						CLS();
 						RULE("*");
-						cout << "\t\t\tSTUDENT INFORMATION SECTION";
+						cout << "\t\t\tFACULTY INFORMATION SECTION";
 						RULE("*");
 						cout << "\t\t\t    	GRADING SYSTEM";
 						RULE('-');
@@ -1339,6 +1590,8 @@ int main()
 						cout << "\t1.  Upload Grades\n";
 						cout << "\t2.  View All Grades\n";
 						cout << "\t3.  Search Grades By Roll Number\n";
+                        cout << "\t4.  Attendance Tracking\n";
+                        cout << "\t5.  Club Section\n";
 						cout << "\t0.  Exit.\n";
 						cout << "\nEnter your choice : ";
 
@@ -1352,35 +1605,117 @@ int main()
 							dispGrade();
 							break;
 						case 3:
-							searchGradeByRollNo(2);
+							searchGradeByRollNo();
 							break;
+                        case 4:
+                            attendanceTrecking();
+							break;    
+                        case 5:
+                            clubSection();
+							break;      
 						}
 						fflush(stdin);
 						if (w)
 							cin >> ch;
-						else
-							load();
 					} while (w != 0);
-				}
-			if(ch1=='3'){
-				new_sem_registeration();
-			}
-			if(ch1=='4'){
-				clubSection();
-			}
+    }
 
-			if(ch1=='5'){
-				studentFeedback();
-			}
+    void displayStudentMenu(){
 
-			if(ch1=='6'){
-				feePayment();
-			}
-				
-			} while (ch1 != '0');
-		}
+        fflush(stdin);
+					load();
+					do
+					{
+						CLS();
+						RULE("*");
+						cout << "\t\t\tSTUDENT INFORMATION SECTION";
+						RULE("*");
+						cout << "\t\t\t    	GRADING SYSTEM";
+						RULE('-');
 
-		
-		
+						// cout << "\t1.  Upload Grades\n";
+						// cout << "\t1.  View All Grades\n";
+                        cout << "\t1.  Registration for the new semester\n";
+						cout << "\t2.  Search Your Grades By Roll Number\n";
+                        cout << "\t3.  Student_Feedback\n";
+                        cout << "\t4.  Academic Fee Payment\n";
+						cout << "\t0.  Exit.\n";
+						cout << "\nEnter your choice : ";
+
+						cin >> w;
+						switch (w)
+						{
+						case 1:
+							new_sem_registeration();
+							break;
+						case 2:
+							searchGradeByRollNo();
+							break;
+						case 3:
+							studentFeedback();
+							break;
+                        case 4:
+                            feePayment();
+                            break;
+						}
+                        
+						fflush(stdin);
+						if (w)
+							cin >> ch;
+						// else
+							// load();
+					} while (w != 0);
+    }
+    
+ 
+};
+
+int main()
+{
+	int a = 1, w;
+	ifstream file1;
+	ofstream file2;
+	Grade g1;
+	char ch5;
+	char ch;
+	char ch1;
+	int ch2;
+		load();
+
+	do {
+		CLS();
+		RULE("*");
+		cout << "\t\t\tCOLLEGE MANAGEMENT SYSTEM";
+		RULE("*");
+		cout << "\t1. LOGIN AS AN ADMIN\n";
+        cout << "\t2. LOGIN AS A FACULTY\n";
+        cout << "\t3. LOGIN AS A STUDENT\n";
+		cout << "\t0. Exit.\n\n";
+		cout << "Enter your choice : ";
+		fflush(stdin);
+		cin >> ch5;
+
+        if(ch5 == '1'){
+            admin a;
+            a.load_login_data('1');
+            if(a.login('1')){
+                cout << "Welcome as an Admin\n";
+            }
+        }
+        if(ch5 == '2'){
+            admin a;
+            a.load_login_data('2');
+            if(a.login('2')){
+                cout << "Welcome as a Faculty\n";
+            }
+        }
+        if(ch5 == '3'){
+            admin a;
+            a.load_login_data('3');
+            if(a.login('3')){
+                cout << "Welcome as a Student\n";
+            }
+        }
+	
 	} while (ch5 != '0');
 }
